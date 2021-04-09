@@ -1,4 +1,3 @@
-# PRO3D Coding Guidelines
 
 ## Formatting
 try not to go beyond horizontal character 115
