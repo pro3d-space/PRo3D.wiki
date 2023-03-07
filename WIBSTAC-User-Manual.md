@@ -67,9 +67,36 @@ Under the sol's name is a little menu:
 - FlyTo: triggers a FlyTo animation to the sol position
 - Make Viewplan: creates a new ViewPlan at this position
 
+# Sequenced Bookmarks
+Sequenced bookmarks can be used to create, view, and record camera flight paths between bookmarks. Properties like visibility of surfaces, annotations, and scale bars (the scene state) are also recorded with bookmarks, and applied during animations.
+
+![SequencedBookmarks_tabUpper](https://user-images.githubusercontent.com/24911426/223476590-a6562d28-672b-4c46-a0a1-ca29b2adc92d.PNG)
+The scene state includes properties of surfaces, annotations and scale bars. It also includes general viewer settings in the \emph{Config} tab. 
+
+Add bookmarks by clicking on the button with the plus icon at the top (A).
+
+![SequencedBookmarks_list](https://user-images.githubusercontent.com/24911426/223477813-d9e48ecc-da5e-4c9c-8bf5-c222de0c2aa5.png)
+
+In the list of bookmarks (B) you can (from left to right) move the camera to the bookmark, delete the bookmark, update the scene state, and move the bookmark up and down in the list. Clicking on the label of a bookmark selects it. The selected bookmark is highlighted in green.
+
+Updating the scene state for an annotation does not update its camera view.
+
+![SequencedBookmarks_properties](https://user-images.githubusercontent.com/24911426/223478193-ecef6ff5-db32-4155-bcfc-1c1420b49992.png)
+You can find the properties of the selected bookmark below the list of bookmarks (C). Here you can change the bookmark's name.
+
+For each bookmark, you can set two values. The _duration _is the amount of time it takes the camera to move from the previous bookmark to this bookmark. The _delay _determines how long the camera pauses at the bookmark before moving to the next one.
+
+![SequencedBookmarks_animation](https://user-images.githubusercontent.com/24911426/223478569-72262306-ca2e-4402-9092-3f10764f2383.png)
+You can animate the camera according to the list of bookmarks by clicking the play button in the _Animation _section (D). The animation control buttons from left to right: Move to previous bookmark, start camera animation along all bookmarks, pause camera animation, stop camera animation, move camera to next bookmark.
+
+Selecting the checkbox _global animation_ has the following effects: 
+* A spline is used to travel a path along all bookmarks. The smoothing factor determines how smooth the path is. A value closer to zero means that the path hits individual bookmarks more precisely while a larger in general means a smoother path.
+* The duration is set for the whole animation and cannot be set for individual bookmarks.
+* The delay for individual bookmarks can not be used.
+
+
 # Batch Rendering
 
-# Sequenced Bookmarks
 
 # Transformation Tools
 
