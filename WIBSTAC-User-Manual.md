@@ -72,7 +72,7 @@ Sequenced bookmarks can be used to create, view, and record camera flight paths 
 
 ![SequencedBookmarks_tabUpper](https://user-images.githubusercontent.com/24911426/223476590-a6562d28-672b-4c46-a0a1-ca29b2adc92d.PNG)
 
-The scene state includes properties of surfaces, annotations and scale bars. It also includes general viewer settings in the \emph{Config} tab. 
+The scene state includes properties of surfaces, annotations and scale bars. It also includes general viewer settings in the _Config_ tab. 
 
 Add bookmarks by clicking on the button with the plus icon at the top (A).
 
@@ -86,11 +86,11 @@ Updating the scene state for an annotation does not update its camera view.
 
 You can find the properties of the selected bookmark below the list of bookmarks (C). Here you can change the bookmark's name.
 
-For each bookmark, you can set two values. The _duration _is the amount of time it takes the camera to move from the previous bookmark to this bookmark. The _delay _determines how long the camera pauses at the bookmark before moving to the next one.
+For each bookmark, you can set two values. The _duration_ is the amount of time it takes the camera to move from the previous bookmark to this bookmark. The _delay_ determines how long the camera pauses at the bookmark before moving to the next one.
 
 ![SequencedBookmarks_animation](https://user-images.githubusercontent.com/24911426/223478569-72262306-ca2e-4402-9092-3f10764f2383.png)
 
-You can animate the camera according to the list of bookmarks by clicking the play button in the _Animation _section (D). The animation control buttons from left to right: Move to previous bookmark, start camera animation along all bookmarks, pause camera animation, stop camera animation, move camera to next bookmark.
+You can animate the camera according to the list of bookmarks by clicking the play button in the _Animation_ section (D). The animation control buttons from left to right: Move to previous bookmark, start camera animation along all bookmarks, pause camera animation, stop camera animation, move camera to next bookmark.
 
 Selecting the checkbox _global animation_ has the following effects: 
 * A spline is used to travel a path along all bookmarks. The smoothing factor determines how smooth the path is. A value closer to zero means that the path hits individual bookmarks more precisely while a larger in general means a smoother path.
@@ -105,10 +105,10 @@ If the checkbox _use easing_ is selected, the camera animation speeds up in the 
 
 ![SequencedBookmarks_tabSnapshots](https://user-images.githubusercontent.com/24911426/223481127-633dcb02-6351-4376-9d33-d9358f7a87b1.PNG)
 
-In the _snapshots _section you can record camera animations. The red button changes to a _stop _button when you start recording. If you now use the animation controls (D) to animate the camera, the camera movement is recorded. Once you click on the red stop button, a JSON file with the recorded camera animation is saved into the output folder specified in the _Snapshots _section (E). To start rendering images with the saved file, click on the button with the camera icon next to the red record button. PRo3D will start rendering the images in the background.
+In the _snapshots_ section you can record camera animations. The red button changes to a _stop_ button when you start recording. If you now use the animation controls (D) to animate the camera, the camera movement is recorded. Once you click on the red stop button, a JSON file with the recorded camera animation is saved into the output folder specified in the _Snapshots_ section (E). To start rendering images with the saved file, click on the button with the camera icon next to the red record button. PRo3D will start rendering the images in the background.
 
 The following settings are available:
-* **Allow JSON Editing** There are more options for generating images you can use if you edit the JSON file PRo3D creates. Select this option if you want to edit additional properties in the JSON file (like the field of view) manually. If this option is selected, the JSON file is NOT regenerated when clicking on the _Generate Images_ button. This means that settings changed after recording will not be taken into account. Click on the _Update _button if you want to update the JSON file, but be aware that all manual changes will be overwritten. Make sure to backup a JSON file once you have changed it manually, as PRo3D will write over it as soon as you record a new sequence. You can also start the generation process via the command line (as described in the next section "Batch Rendering") using an old JSON file. 
+* **Allow JSON Editing** There are more options for generating images you can use if you edit the JSON file PRo3D creates. Select this option if you want to edit additional properties in the JSON file (like the field of view) manually. If this option is selected, the JSON file is NOT regenerated when clicking on the _Generate Images_ button. This means that settings changed after recording will not be taken into account. Click on the _Update_ button if you want to update the JSON file, but be aware that all manual changes will be overwritten. Make sure to backup a JSON file once you have changed it manually, as PRo3D will write over it as soon as you record a new sequence. You can also start the generation process via the command line (as described in the next section "Batch Rendering") using an old JSON file. 
 * **Update JSON** Only available if _Allow JSON Editing_ is selected. Updates the JSON file with the current settings. All manual changes to the JSON file are overwritten. 
 * **Image Resolution** Resolution of output images. Larger images take longer to render.
 * **Current FPS** Once an animation sequence has been recorded, the FPS of that sequence are displayed here.
