@@ -150,8 +150,40 @@ Field of view and resolution of the resulting image are only specified once, at 
 | visible     |  optional | visibility of the surface   |
 | renderDepth |  optional |         |
 
+## Arguments and Features
 
+The --help flag will provide you with a full list of possible command line arguments for PRo3D. 
 
+`PRo3D.Snapshots.exe --help`
+
+The simplest way to start the rendering process is to start PRo3D from the command line with only the path to the OPC file(s) and the snapshot file:
+
+`PRo3D.Snapshots.exe --opcs MyOPCs\firstOpc\;MyOPCs\secondOpc\ --asnap snapshots.JSON`
+
+The --opcs flag is followed by multiple paths to folders containing OPC surfaces separated with a semi colon. The --asnap flag is followed by the path to a snapshot file in the format described above. Make sure you are in the same directory as the _PRo3D.Viewer.exe_ file or specify the path to that file in the command. Paths can be either absolute or relative. The root of relative paths is the directory in which PRo3D.Viewer.exe is located. The flag --snap is used for legacy files which do not contain surface updates, and do not group the view parameters under a _view_ entry.
+
+To specify an output folder use the --out flag:
+
+`PRo3D.Snapshots.exe --opcs MyOPCs\firstOpc\;MyOPCs\secondOpc\ --asnap snapshots.JSON --out MyImages\Renderd`
+
+If no output folder is specified, the images will be placed in the folder in which PRo3D.Viewer.exe is located. 
+
+All available arguments:
+| Argument    | Description |
+|-------------|---------|
+| --help|  show help|   
+| --scn [path]| path to a PRo3D scene|  
+| --obj [path];[path];[...]| load OBJ(s) from one or more paths|  
+| --opc [path];[path];[...]|  load OPC(s) from one or more paths| 
+| --asnap [path\textbackslash snapshot.json]|  path to a snapshot file, refer to PRo3D User Manual for the correct format|   
+| --out [path]|  path to a folder where output images will be saved; if the folder does not exist it will be created|  
+| --renderDepth|  render the depth map as well and save it as an additional image file|  
+| --exitOnFinish|  quit PRo3D once all screenshots have been saved|  
+| --verbose| use verbose mode|   
+| --excentre|  show exploration centre|  
+| --refsystem|  show reference system| 
+| --noMagFilter|  turn off linear texture magnification filtering| 
+| --snap [path\textbackslash snapshot.json]|  path to a snapshot file containing camera views (old format)|   
 
 # Transformation Tools
 
