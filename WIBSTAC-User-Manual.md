@@ -134,8 +134,8 @@ With the executable _PRo3D.Snapshots.exe_ you can produce rendered images in a b
 Snapshot files have the JSON format, and need to follow a distinct scheme to be usable with PRo3D.
 Field of view and resolution of the resulting image are only specified once, at the beginning of the file. The parameter _snapshots_ contains one entry for each output image. The following table lists all available parameters of the format:
 
-| Parameter   |           |  Comment|
-|-------------|:---------:|--------:|
+| Parameter   |           | Comment |
+|-------------|:---------:|---------|
 | fieldOfView |  required |         |
 | resolution  |  required |   resolution of the output image   |
 | snapshots   |  required |   each entry in this list will result in one output image   |
