@@ -175,7 +175,7 @@ All available arguments:
 | --scn [path]| path to a PRo3D scene|  
 | --obj [path];[path];[...]| load OBJ(s) from one or more paths|  
 | --opc [path];[path];[...]|  load OPC(s) from one or more paths| 
-| --asnap [path\textbackslash snapshot.json]|  path to a snapshot file, refer to PRo3D User Manual for the correct format|   
+| --asnap [path\snapshot.json]|  path to a snapshot file, refer to PRo3D User Manual for the correct format|   
 | --out [path]|  path to a folder where output images will be saved; if the folder does not exist it will be created|  
 | --renderDepth|  render the depth map as well and save it as an additional image file|  
 | --exitOnFinish|  quit PRo3D once all screenshots have been saved|  
@@ -183,7 +183,7 @@ All available arguments:
 | --excentre|  show exploration centre|  
 | --refsystem|  show reference system| 
 | --noMagFilter|  turn off linear texture magnification filtering| 
-| --snap [path\textbackslash snapshot.json]|  path to a snapshot file containing camera views (old format)|   
+| --snap [path\snapshot.json]|  path to a snapshot file containing camera views (old format)|   
 
 # Transformation Tools
 
