@@ -116,16 +116,30 @@ The following settings are available:
 * **Output Path** The path where the rendered images will be saved. Click on the path to change it.
 
 To record an animation sequence follow these steps:
-* Add some sequenced bookmarks at different locations using the + button (A).
-* Set delay and duration to your liking (C). Press play to test your settings (D).
-* Set image resolution and other snapshot settings (E).
-* Click on the red record button in the snapshots section (E).
-* Click on play to start the animation (D).
-* Wait until the animation is finished.
-* Click on the red stop button in the Snapshots section (E).
-* Click on the button with the camera icon (E, _Generate Images_).
+1.  Add some sequenced bookmarks at different locations using the + button (A).
+2.  Set delay and duration to your liking (C). Press play to test your settings (D).
+3. Set image resolution and other snapshot settings (E).
+4. Click on the red record button in the snapshots section (E).
+5. Click on play to start the animation (D).
+6. Wait until the animation is finished.
+7. Click on the red stop button in the Snapshots section (E).
+8. Click on the button with the camera icon (E, _Generate Images_).
 
 # Batch Rendering
+
+With the executable _PRo3D.Snapshots.exe_ you can produce rendered images in a batch process via the command line. For this process, _snapshot files_ are used. They are in the JSON format, and contain transformations for each rendered image. There are two types of snapshot files: One type that only transforms camera parameters, and another that can be used to transform surfaces as well. This section describes the format of these files, and how they can be used with PRo3D to render an arbitrary number of images.
+
+## PRo3D Snapshot Files
+
+Snapshot files have the JSON format, and need to follow a distinct scheme to be usable with PRo3D.
+Field of view and resolution of the resulting image are only specified once, at the beginning of the file. The parameter _snapshots_ contains one entry for each output image. The following table lists all available parameters of the format:
+
+| Parameter|               |  Comment|
+|----------|:-------------:|--------:|
+| col 1 is |  left-aligned | $1600   |
+| col 2 is |    centered   |   $12   |
+| col 3 is | right-aligned |    $1   |
+
 
 
 # Transformation Tools
