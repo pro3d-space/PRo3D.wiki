@@ -191,7 +191,11 @@ All available arguments:
 
 # OBJ Importer
 
-Note: Annotating on OBJs is only in the projection mode "Line" possible!
+![importOBJs](https://user-images.githubusercontent.com/24911426/224668460-ce568708-4f8d-4672-bcee-03596119fad7.png)
+
+To add a new OBJ open the main menu in the upper left corner of the window. Then click on _Surfaces_ and choose _Import (*.obj)_ as shown in the figure above.
+This opens the _Select Folder_ window where you can choose the obj file. The surface is loaded into the viewer and listed in the _Surface_ page in the right part of the window. You can add more OBJs in the same way.
+
 
 Additional OBJ improvements:
 
@@ -199,10 +203,8 @@ Additional OBJ improvements:
 
 ![vertexColors](https://user-images.githubusercontent.com/24911426/223352621-fa992068-674a-4d62-bfae-25874f560f42.png)
 
-* OBJs with big coordinates
-
-![bigCoords2](https://user-images.githubusercontent.com/24911426/223352846-f1c6d178-4761-4b32-a7e9-7b9f0b8269c8.png)
-
+* OBJs with big coordinates 
 * OBJs with more than one texture
 
+Note: Annotating on OBJs is only in the projection mode "Line" possible!
 
