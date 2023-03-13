@@ -188,6 +188,12 @@ All available arguments:
 # Transformation Tools
 
 ![pivot](https://user-images.githubusercontent.com/24911426/223357105-aff52cfa-c9ab-4e23-b26f-21da0aa791af.png)
+To use the _Transformation_ tool you first have to select the surface in the listing on the right. 
+You can translate the surface along the north-, east and up axis of the coordinate system. And you can rotate the surface around
+the up vector of the coordinate system. The Translation panel is shown in Figure 11 B and Figure 12.
+
+![scaleBarsTrafo](https://user-images.githubusercontent.com/24911426/224720851-a8917c6f-3279-4642-9786-a80918de22fd.png)
+
 
 # OBJ Importer
 
