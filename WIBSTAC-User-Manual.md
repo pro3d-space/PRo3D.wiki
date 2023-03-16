@@ -177,7 +177,7 @@ All available arguments:
 | --opc [path];[path];[...]|  load OPC(s) from one or more paths| 
 | --asnap [path\snapshot.json]|  path to a snapshot file, refer to PRo3D User Manual for the correct format|   
 | --out [path]|  path to a folder where output images will be saved; if the folder does not exist it will be created|  
-| --renderDepth|  render the depth map as well and save it as an additional image file|  
+| --renderDepth|  render the depth map as well and save it as an additional image files (*.png and *.tiff)|  
 | --exitOnFinish|  quit PRo3D once all screenshots have been saved|  
 | --verbose| use verbose mode|   
 | --excentre|  show exploration centre|  
