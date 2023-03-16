@@ -189,12 +189,11 @@ All available arguments:
 
 ![pivot](https://user-images.githubusercontent.com/24911426/223357105-aff52cfa-c9ab-4e23-b26f-21da0aa791af.png)
 To use the _Transformation_ tool you first have to select the surface in the listing on the right. 
-You can translate the surface along the north-, east and up axis of the coordinate system. And you can rotate the surface around
-the the north-, east and up axis. 
-To set an new _Pivot Point_ for the transformations select _PickPivotPoint_ in the picking actions and set _SurfacePivot_ to set an new pivot for the selected surface. Press Strg + LMB to pick a new position on the surface. This position is shown in the Transformation GUI on the right (shown in the Figure above).
+You can translate the surface along the north-, east and up axis of the coordinate system. And you can rotate the surface around the north-, east and up axis. 
+To set a new _Pivot Point_ for the transformations select _PickPivotPoint_ in the picking actions and set _SurfacePivot_ to set a new pivot for the selected surface. Press Strg + LMB to pick a new position on the surface. This position is shown in the Transformation GUI on the right (shown in the Figure above).
 
 ![scaleBarsTrafo](https://user-images.githubusercontent.com/24911426/224720851-a8917c6f-3279-4642-9786-a80918de22fd.png)
-You can translate the the selected scale bar along the north-, east and up axis of the coordinate system.
+You can translate the selected scale bar along the north-, east and up axis of the coordinate system.
 
 
 # OBJ Importer
