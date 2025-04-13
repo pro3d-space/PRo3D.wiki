@@ -3,3 +3,39 @@
 
 
 # Setup
+
+## VS Code
+- install [vs code](https://code.visualstudio.com/)
+- install python extension
+- install jupyter extension
+
+... of course you can also choose another jupyter notebook server setup
+
+## Conda Environment
+- download[anaconda](https://www.anaconda.com/) python environment management system supporting python 3.12
+- install as system
+- register system python
+- uninstall old pythons versions if problems occur
+
+when correctly installed you should be able to use `conda` in your command line. To test this try
+
+```bash
+conda --version
+# example output: conda 24.9.2
+```
+
+next import the co-registration environment provided through coreg_environment.yaml and activate it
+
+```bash
+# create from env
+conda env create --file coreg.yml
+
+# check if it is listed
+conda env list
+
+# active new env
+conda activate coreg
+
+# check if coreg is marked with an asterisk
+conda env list
+```
