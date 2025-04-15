@@ -22,8 +22,10 @@ conda --version
 # example output: conda 24.9.2
 ```
 
-next import the co-registration environment provided through coreg_environment.yaml and activate it
-
+next import the co-registration environment provided through coreg_environment.yaml and activate it - need to initialize first
+```bash
+conda init
+```
 ```bash
 # create from env
 conda env create --file coreg_env.yml
