@@ -10,7 +10,12 @@
 - register system python
 - uninstall old pythons versions if problems occur
 
-when correctly installed you should be able to use `conda` in your command line. To test this try
+when correctly installed you should be able to use `conda` in your command line. 
+In case of installation issues, you may have to add the conda folders to your Path variable:
+e.g., 
+   C:\ProgramData\anaconda3\Scripts
+   C:\ProgramData\anaconda3
+To test this try
 
 ```bash
 conda --version
