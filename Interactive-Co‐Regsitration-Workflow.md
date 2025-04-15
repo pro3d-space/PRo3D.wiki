@@ -65,8 +65,8 @@ Now we start up our two PRo3D Instances. To work with Jupyter notebooks we need 
 
 # (3) Fine Registration
 
-### (3.1) Creating the TGT Cutout
+## (3.1) Creating the TGT Cutout
 *... work in progress*
 
-### (3.2) Iterative Closest Point
+## (3.2) Iterative Closest Point
 *... work in progress*
