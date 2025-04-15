@@ -4,15 +4,8 @@
 
 # Setup
 
-## VS Code
-- install [vs code](https://code.visualstudio.com/)
-- install python extension
-- install jupyter extension
-
-... of course you can also choose another jupyter notebook server setup
-
 ## Conda Environment
-- download[anaconda](https://www.anaconda.com/) python environment management system supporting python 3.12
+- download [anaconda](https://www.anaconda.com/) python environment management system supporting python 3.12
 - install as system
 - register system python
 - uninstall old pythons versions if problems occur
@@ -39,3 +32,10 @@ conda activate coreg
 # check if coreg is marked with an asterisk
 conda env list
 ```
+
+## VS Code
+- install [vs code](https://code.visualstudio.com/)
+- install python extension
+- install jupyter extension
+
+... of course you can also choose another jupyter notebook server setup
