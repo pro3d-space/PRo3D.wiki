@@ -21,7 +21,7 @@ next import the co-registration environment provided through coreg_environment.y
 
 ```bash
 # create from env
-conda env create --file coreg.yml
+conda env create --file coreg_env.yml
 
 # check if it is listed
 conda env list
