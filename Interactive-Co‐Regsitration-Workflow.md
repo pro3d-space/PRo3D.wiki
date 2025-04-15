@@ -2,7 +2,7 @@
 ![image](https://github.com/user-attachments/assets/17ddb66e-108f-408a-a883-9aa92c170343)
 
 
-# Setup
+# (1) Setup
 
 ## Conda Environment
 - download [anaconda](https://www.anaconda.com/) python environment management system supporting python 3.12
@@ -60,3 +60,13 @@ Now we start up our two PRo3D Instances. To work with Jupyter notebooks we need 
 .\PRo3D.Viewer.exe --port 4321 --remoteApi --scene ".\Nukshak_src.pro3d"
 .\PRo3D.Viewer.exe --port 4322 --remoteApi --scene ".\Nukshak_tgt.pro3d"
 ```
+# (2) Coordinate System Alignment
+*... work in progress*
+
+# (3) Fine Registration
+
+### (3.1) Creating the TGT Cutout
+*... work in progress*
+
+### (3.2) Iterative Closest Point
+*... work in progress*
