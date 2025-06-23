@@ -15,6 +15,7 @@ In case of installation issues, you may have to add the conda folders to your Pa
 e.g., 
 * C:\ProgramData\anaconda3\Scripts
 * C:\ProgramData\anaconda3
+
 To test this try
 
 ```bash
