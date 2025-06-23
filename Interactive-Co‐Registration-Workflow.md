@@ -81,6 +81,8 @@ src_points = client.get_selected_annotation_points(verbose=True)
 tgt_points = client.get_selected_annotation_points(verbose=True)
 ```
 
+## (2.2) Rigid Body Transformation
+
 For coarse alignment we now compute a rigid body transform that maps one set of points to the other using open 3d. 
 
 ```python
@@ -117,19 +119,33 @@ To actually perform the cutout on the TGT surface we select it 🖱 and then exe
 json_data = client.query_annotation_as_json()
 points = np.array(json.loads(json_data))
 
-# Create a point cloud object and assign the points
+# Create the TGT point cloud object and assign the points
 tgt_pcd = o3du.create_point_cloud_from_array(points)
 ```
 
-Then we do the same for the SRC surface 🖱▶.
+Then we select the SRC suface 🖱 and execute a similar cell ▶.
 
 ```python
 json_data = client.query_annotation_as_json()
 points = np.array(json.loads(json_data))
 
-# Create a point cloud object and assign the points
+# Create the SRC point cloud object and assign the points
 src_pcd = o3du.create_point_cloud_from_array(points)
 ```
 
-## (3.2) Iterative Closest Point
-*... work in progress*
+## (3.2) Iterative Closest Point Optimization
+
+Finally, we compute the fine registration transformation via open 3Ds ICP implementation ▶. We provide a `voxel_size` for pointcloud downsampling and the `max_correspondence_distance` telling the ICP up to which distance it should take points into account for matching. 
+
+```python
+icp_result = o3du.refine_registration_icp(
+    src_pcd, 
+    tgt_pcd, 
+    alignment_trafo, 
+    voxel_size=0.05, 
+    max_correspondence_distance=0.075
+)
+```
+
+# (4) Validation
+*work in progress*
