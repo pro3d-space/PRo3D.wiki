@@ -63,7 +63,7 @@ To use remote control PRo3D with a jupyter notebook we need to start it with cer
 * **Target Surface (TGT)**: This is the reference surface, what we consider as target we want to align the source surface to. The fixed part. 
 * **Source Surface (SRC)**: The source surface is the surface we want to transform during the registration process to align with the target surface. The movable part
 
-# (2.1) Pick Feature Points 
+## (2.1) Pick Feature Points 
 
 In order to align the coordinate system of SRC to TGT, we need to pick feature points on either surface, that, for instance, represent the same geologic feature. Draw a polyline with **linear projection** on SRC and another on TGT. Both polylines, **must** have the **same number of points**, lie on the **same visual features**, and the points have to be **in the same order**. Minimum number is three, but we recommend to use 5 or 6.
 
