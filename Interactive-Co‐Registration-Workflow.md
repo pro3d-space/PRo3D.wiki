@@ -53,12 +53,17 @@ conda env list
 
 ## Starting `PRo3D.Viewer`
 To use remote control PRo3D with a jupyter notebook we need to start it with certain command line arguments activating the remoteApi and specifying the listening port
+
 ```bash
 .\PRo3D.Viewer.exe --remoteApi --port 4321
 ```
-# (2) Coordinate Alignment
+
+# (2) Coordinate Alignment / Coarse Registration
+
 * **Target Surface (TGT)**: This is the reference surface, what we consider as target we want to align the source surface to. The fixed part. 
 * **Source Surface (SRC)**: The source surface is the surface we want to transform during the registration process to align with the target surface. The movable part
+
+# (2.1) Pick Feature Points 
 
 In order to align the coordinate system of SRC to TGT, we need to pick feature points on either surface, that, for instance, represent the same geologic feature. Draw a polyline with **linear projection** on SRC and another on TGT. Both polylines, **must** have the **same number of points**, lie on the **same visual features**, and the points have to be **in the same order**. Minimum number is three, but we recommend to use 5 or 6.
 
@@ -91,6 +96,7 @@ To apply the computed transformation matrix to our SRC surface we first select i
 # Apply alignment transformation to selected surface
 client.apply_transformation_to_selected_surface(alignment_trafo, verbose=True)
 ```
+
 ❌ image of coarsly transformed surface
 
 # (3) Fine Registration
@@ -104,7 +110,8 @@ First, we draw the cut out annotation on the TGT surface in a way that it contai
 ❌ image of cutout annotation
 
 ❌ image of selected TGT surface
-To actually perform the cutout on the TGT surface we select it and then execute the following cell
+
+To actually perform the cutout on the TGT surface we select it 🖱 and then execute the following cell ▶.
 
 ```python
 json_data = client.query_annotation_as_json()
@@ -114,9 +121,9 @@ points = np.array(json.loads(json_data))
 tgt_pcd = o3du.create_point_cloud_from_array(points)
 ```
 
-Then we do the same for the SRC surface 
+Then we do the same for the SRC surface 🖱▶.
 
-```
+```python
 json_data = client.query_annotation_as_json()
 points = np.array(json.loads(json_data))
 
