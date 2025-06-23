@@ -76,9 +76,18 @@ src_points = client.get_selected_annotation_points(verbose=True)
 tgt_points = client.get_selected_annotation_points(verbose=True)
 ```
 
+For coarse alignment we now compute a rigid body transform that maps one set of points to the other using open 3d. 
+
 ```python
 # Compute the rigid transformation matrix using Open3D
 alignment_trafo = o3du.compute_rigid_transformation_from_correspondences(tgt_points, src_points)
+```
+
+To apply the computed transformation matrix to our SRC surface we first select it and then execute the following cell.
+
+```python
+# Apply alignment transformation to selected surface
+client.apply_transformation_to_selected_surface(alignment_trafo, verbose=True)
 ```
 
 # (3) Fine Registration
