@@ -28,11 +28,12 @@ next set up the co-registration environment
 # first we need to initialize conda (only once after fresh install)
 conda init
 ```
+find the `coreg_env.yml` in `tools\CoReg Notebook` or via [github](https://github.com/pro3d-space/PRo3D/blob/develop/src/Tests/PRo3D.Notebooks/coreg_env.yml)
 ```bash
 # create from env
 conda env create --file coreg_env.yml
 
-# check if it is listed
+# check if coreg env has been correctly imported
 conda env list
 
 # active new env
@@ -42,35 +43,24 @@ conda activate coreg
 conda env list
 ```
 
-## VS Code
+## VS Code Jupyter Setup
 - install [vs code](https://code.visualstudio.com/)
 - install python extension
 - install jupyter extension
+- open `Coreg Notebook` folder in vscode
 
-... of course you can also choose another jupyter notebook server setup
+... of course you can choose any other jupyter notebook setup, though the examples presented here are in vscode
 
-## Preparation for coordinate alignment
-In case we want to co-register two surfaces that are defined in different coordinate systems, e.g. Mars IAU and Rover Frame, some preparations are necessary. The idea is to start two PRo3D instance, one for the source surface and one for the target surface.
-
-*Target Surface (TGT):* This is the reference surface, what we consider as target we want to align the source surface to. The fixed part.
-*Source Surface (SRC):* The source surface is the surface we want to transform during the registration process to align with the target surface. The movable part.
-
-In our example TGT is the HiRISE data of Jezero Crater and SRC is the Nukshak obj. 
-
-## Create Source (SRC) Scene and Target (TGT) Scene
-Two make things more convenient we recommend to open PRo3D and create two scenes. 
-For the source scene, just import `m2020-zcam-delta-above-cape-nukshak-sol-544` via OBJ Surface Import. Save the scene, for instance as `Nukshak_src.pro3d`. 
-For the target scene you need to import target surface, e.g. HiRISE data of Jezero, and import the source surface `m2020-zcam-delta-above-cape-nukshak-sol-544` as well.  Save the the scene, for instance as `Nukshak_tgt.pro3d`.
-
-## Startup two PRo3D Instances
-Now we start up our two PRo3D Instances. To work with Jupyter notebooks we need to use a certain set of command line arguments. With these calls `PRo3D` listens to API calls on `port:4321 ` and `port:4322 `, respectively.
-
+## Starting `PRo3D.Viewer`
+To use remote control PRo3D with a jupyter notebook we need to start it with certain command line arguments activating the remoteApi and specifying the listening port
 ```bash
-.\PRo3D.Viewer.exe --port 4321 --remoteApi --scene ".\Nukshak_src.pro3d"
-.\PRo3D.Viewer.exe --port 4322 --remoteApi --scene ".\Nukshak_tgt.pro3d"
+.\PRo3D.Viewer.exe --remoteApi --port 4321
 ```
-# (2) Coordinate System Alignment
-*... work in progress*
+# (2) Coordinate Alignment
+* **Target Surface (TGT)**: This is the reference surface, what we consider as target we want to align the source surface to. The fixed part. 
+* **Source Surface (SRC)**: The source surface is the surface we want to transform during the registration process to align with the target surface. The movable part
+
+In order to align the coordinate system of SRC to TGT, we need to pick feature points on either surface, that represent the same geologic feature. Draw a polyline with **linear projection** on SRC and another on TGT. Both polylines, **must** have the **same number of points**, lie on the **same visual features**, and the points have to be **in the same order**. Minimum number is three, but we recommend to use 5 or 6.
 
 # (3) Fine Registration
 
