@@ -13,8 +13,8 @@
 when correctly installed you should be able to use `conda` in your command line. 
 In case of installation issues, you may have to add the conda folders to your Path variable:
 e.g., 
-   C:\ProgramData\anaconda3\Scripts
-   C:\ProgramData\anaconda3
+* C:\ProgramData\anaconda3\Scripts
+* C:\ProgramData\anaconda3
 To test this try
 
 ```bash
