@@ -62,14 +62,14 @@ To use remote control PRo3D with a jupyter notebook we need to start it with cer
 
 In order to align the coordinate system of SRC to TGT, we need to pick feature points on either surface, that, for instance, represent the same geologic feature. Draw a polyline with **linear projection** on SRC and another on TGT. Both polylines, **must** have the **same number of points**, lie on the **same visual features**, and the points have to be **in the same order**. Minimum number is three, but we recommend to use 5 or 6.
 
-❌ image of selecting SRC features
+❌ image of selecting SRC features ... make sure to use checkbox
 
 ```python
 # Retrieve selected annotation points as SRC
 src_points = client.get_selected_annotation_points(verbose=True)
 ```
 
-❌ image of selecting TGT features
+❌ image of selecting TGT features .., make sure to use checkbox
 
 ```python
 # Retrieve selected annotation points as TGT
@@ -85,15 +85,44 @@ alignment_trafo = o3du.compute_rigid_transformation_from_correspondences(tgt_poi
 
 To apply the computed transformation matrix to our SRC surface we first select it and then execute the following cell.
 
+❌ image of selected surface
+
 ```python
 # Apply alignment transformation to selected surface
 client.apply_transformation_to_selected_surface(alignment_trafo, verbose=True)
 ```
+❌ image of coarsly transformed surface
 
 # (3) Fine Registration
 
-## (3.1) Creating the TGT Cutout
-*... work in progress*
+After having transformed our SRC surface to roughly match the position and orientation of the TGT surface we want to apply a fine registration, that tries to minimize the actual distance between the surfaces. The Iterative Closest Point (ICP) algorithm is a standard technique for achieving this, but before we can use it we need to limit our surfaces to regions of interest in order to improve convergence times. 
+
+## (3.1) Creating Surface Cutouts
+
+First, we draw the cut out annotation on the TGT surface in a way that it contains the relevant parts of the SRC surface.
+
+❌ image of cutout annotation
+
+❌ image of selected TGT surface
+To actually perform the cutout on the TGT surface we select it and then execute the following cell
+
+```python
+json_data = client.query_annotation_as_json()
+points = np.array(json.loads(json_data))
+
+# Create a point cloud object and assign the points
+tgt_pcd = o3du.create_point_cloud_from_array(points)
+```
+
+Then we do the same for the SRC surface 
+
+```
+json_data = client.query_annotation_as_json()
+points = np.array(json.loads(json_data))
+
+# Create a point cloud object and assign the points
+src_pcd = o3du.create_point_cloud_from_array(points)
+```
 
 ## (3.2) Iterative Closest Point
 *... work in progress*
