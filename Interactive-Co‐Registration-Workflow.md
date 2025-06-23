@@ -71,6 +71,16 @@ src_points = client.get_selected_annotation_points(verbose=True)
 
 ❌ image of selecting TGT features
 
+```python
+# Retrieve selected annotation points as TGT
+tgt_points = client.get_selected_annotation_points(verbose=True)
+```
+
+```python
+# Compute the rigid transformation matrix using Open3D
+alignment_trafo = o3du.compute_rigid_transformation_from_correspondences(tgt_points, src_points)
+```
+
 # (3) Fine Registration
 
 ## (3.1) Creating the TGT Cutout
