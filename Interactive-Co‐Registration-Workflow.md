@@ -5,16 +5,17 @@
 # (1) Setup
 
 ## Conda Environment
-- download [anaconda](https://www.anaconda.com/) python environment management system supporting python 3.12
-- install as system
-- register system python
-- uninstall old pythons versions if problems occur
+- download and install [anaconda](https://www.anaconda.com/) python environment management system supporting python 3.12
 
-when correctly installed you should be able to use `conda` in your command line. 
-In case of installation issues, you may have to add the conda folders to your Path variable:
-e.g., 
-* C:\ProgramData\anaconda3\Scripts
-* C:\ProgramData\anaconda3
+add conda paths to environment variables:
+* in case of system wide installation these should be
+  * C:\ProgramData\anaconda3\Scripts
+  * C:\ProgramData\anaconda3
+* in case of user installation
+  * C:\users\[user_name]\anaconda3\Scripts
+  * C:\users\[user_name]\anaconda3
+
+when correctly installed you should be able to use `conda` in your command line.
 
 To test this try
 
@@ -22,9 +23,9 @@ To test this try
 conda --version
 # example output: conda 24.9.2
 ```
-
-next import the co-registration environment provided through coreg_environment.yaml and activate it - need to initialize first
+next set up the co-registration environment
 ```bash
+# first we need to initialize conda (only once after fresh install)
 conda init
 ```
 ```bash
