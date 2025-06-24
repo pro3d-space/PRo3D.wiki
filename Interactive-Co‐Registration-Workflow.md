@@ -83,53 +83,55 @@ We will use an actual use case example to liven up this workflow manual, where w
 
 ![image](https://github.com/user-attachments/assets/17ddb66e-108f-408a-a883-9aa92c170343)
 
-* **Target Surface (TGT)**: This is the reference surface, what we consider as target we want to align the source surface to. The fixed part. 
-* **Source Surface (SRC)**: The source surface is the surface we want to transform during the registration process to align with the target surface. The movable part.
+In co-registration workflows and algorithms typically the static surface is called the target and the transformed surface is called the source. We find this most confusing, so we will use the terms `reference surface` or short `REF` and `moving surface` or short `MOV` for the static and the transformed surface, respectively.
 
-Mapped to our example `ZCAM-0320-34` is the **Target Surface** or short **TGT**, while `ZCAM-0331-110` is the **Source Surface** or short **SRC**.
+* **Reference Surface (REF)**: This is the reference surface, what we consider as truth we want to align the movable surface to. The static part.
+* **Movable Surface (MOV)**: The movable surface is the surface we want to transform during the registration process to align with the reference surface. The movable part.
+
+Mapped to our example `ZCAM-0320-34` is the **Reference Surface (REF)**, while `ZCAM-0331-110` is the **Movable Surface (MOV)**.
 
 # (1) Coarse Registration
 
-As many optimization based algorithms, the Iterative Closest Point (ICP) we will use later needs a good initial guess to optimize on. For this guess we will use a point-to-point transformation estimation based on hand picked surface features. This method works for stable, even for different coordinate frames, e.g. transforming from rover frame to global Mars frame.
+As many optimization based algorithms, the Iterative Closest Point (ICP) we will use later needs a good initial guess to optimize on. For this guess we will use a point-to-point transformation estimation based on hand picked surface features. This method works in a stable manner, even for different coordinate frames, e.g. transforming from rover frame to global Mars frame.
 
 ## (1.1) Pick Feature Points 
 
-In order to roughly align SRC to TGT, we need to pick the same feature points on either surface. For instance, picking rock feature or stones that occur in both surfaces. 
+In order to roughly align MOV to REF, we need to pick the same feature points on either surface. For instance, picking rock feature or stones that occur in both surfaces. 
 
 ![Untitled](https://github.com/user-attachments/assets/e2cbcb23-e0d7-487a-b3b3-4786fb079828)
 
 *example of matching rock features on both surfaces*
 
-To do this, we select the `Draw Annotation` interaction and the `Polyline` tool with `Linear` projection from the toolbar. 
+To do this, we select the `DrawAnnotation` interaction and the `Polyline` tool with `Linear` projection from the toolbar. 
 
 ![image](https://github.com/user-attachments/assets/ba1c323e-836e-41ea-afdb-44bc6f012b46)
 
-First, we draw a polyline onto the TGT surface by holding down `Ctrl` and picking the rock features 🖱. To be sure to hit the right surface we make the SRC surface invisible and deactivate the picking.
+First, we draw a polyline onto the REF surface by holding down `Ctrl` and picking the rock features 🖱. To be sure to hit the right surface we make the MOV surface invisible and deactivate the picking.
 
 ![image](https://github.com/user-attachments/assets/c38340d6-739d-446c-832f-3bb6ba5428ec)
 
 ![ezgif com-optimize](https://github.com/user-attachments/assets/dee9376a-e4b4-4505-af40-814caace2f60)
 
-Then we do the same for the SRC surface 🖱. It is **essential** that **both** polylines have the **same number of points**, lie on the **same visual features**, and the points have to be **in the same order**. Minimum number is three, but we recommend to use 5 or 6.
+Then we do the same for the MOV surface 🖱. It is **essential** that **both** polylines have the **same number of points**, lie on the **same visual features**, and the points have to be **in the same order**. Minimum number of points is three, but we recommend to use 5 or 6.
 
-To use our polylines for computation, we first select the SRC annotation 🖱 ...
+To use our polylines for computation, we first select the annotation on the REF surface 🖱 ...
 
 ![image](https://github.com/user-attachments/assets/cd62d975-09b4-48d3-86d5-0c7ce2d5246e)
 
 ... and then execute this cell ▶
 ```python
-# Retrieve selected annotation points as SRC
-src_points = client.get_selected_annotation_points(verbose=True)
+# Retrieve selected annotation points as REF
+ref_points = client.get_selected_annotation_points(verbose=True)
 ```
 
-Second, we select the TGT annotation 🖱 ...
+Second, we select the MOV annotation 🖱 ...
 
 ![image](https://github.com/user-attachments/assets/26a1fcb4-ee41-43f6-9a47-cb30f236c9cb)
 
 ... and execute a similar cell ▶
 ```python
-# Retrieve selected annotation points as TGT
-tgt_points = client.get_selected_annotation_points(verbose=True)
+# Retrieve selected annotation points as MOV
+MOV_points = client.get_selected_annotation_points(verbose=True)
 ```
 
 We have successfully extracted the polyline points from PRo3D into the computational notebook.
@@ -140,10 +142,10 @@ For coarse alignment we now compute a rigid body transform that maps one set of 
 
 ```python
 # Compute the rigid transformation matrix using Open3D
-alignment_trafo = o3du.compute_rigid_transformation_from_correspondences(tgt_points, src_points)
+alignment_trafo = o3du.compute_rigid_transformation_from_correspondences(ref_points, mov_points)
 ```
 
-To apply the computed transformation matrix to our SRC surface we first select it 🖱 ... 
+To apply the computed transformation matrix to our MOV surface we first select it 🖱 ... 
 
 ![image](https://github.com/user-attachments/assets/041caf24-04eb-4684-8d6a-f6b9483b3e58)
 
@@ -154,22 +156,22 @@ client.apply_transformation_to_selected_surface(alignment_trafo, verbose=True)
 ```
 
 ![output](https://github.com/user-attachments/assets/878ca069-ad1e-4404-aaa8-3cfab68f9287)
-*SRC Surface `ZCAM-0331-110` before and after coarse registration*
+*MOV Surface `ZCAM-0331-110` before and after coarse registration*
 
 # (2) Fine Registration
 
-After having transformed our SRC surface to roughly match the position and orientation of the TGT surface we want to apply a fine registration, that tries to minimize the actual distance between the surfaces. The Iterative Closest Point (ICP) algorithm is a standard technique for achieving this, but before we can use it we need to limit our surfaces to regions of interest in order to improve convergence time. 
+After having transformed our MOV surface to roughly match the position and orientation of the REF surface we want to apply a fine registration, that tries to minimize the actual distance between the surfaces. The Iterative Closest Point (ICP) algorithm is a standard technique for achieving this, but before we can use it we need to limit our surfaces to regions of interest in order to improve convergence time. 
 
 ## (2.1) Creating Surface Cutouts
 
-First, we draw the cut out annotation on the TGT surface 🖱 in a way that it contains the relevant parts of the SRC surface. For this we can pick the `Polygon` mode of the `DrawAnnotation` interaction.
+First, we draw a cutout annotation on the REF surface 🖱 in a way that it contains the relevant parts of the MOV surface. For this we can pick the `Polygon` mode of the `DrawAnnotation` interaction.
 
 ![image](https://github.com/user-attachments/assets/f4c7a17d-1baf-4303-9141-5be2d23f8cf4)
 
 ![image](https://github.com/user-attachments/assets/7b42e5f2-87ec-47b2-a020-4ec33c6016ef)
 
 
-To perform the cutout on the TGT surface we select the cutout annotation and the TGT surface 🖱 and then execute the following cell ▶.
+To perform the cutout on the REF surface the cutout annotation AND the REF surface need to be selected 🖱, and then we can execute the following cell ▶.
 
 ```python
 # performs cutout between selected annotation and selected surface
@@ -177,17 +179,17 @@ json_data = client.query_annotation_as_json()
 points = np.array(json.loads(json_data))
 
 # Create o3d point cloud object from cut out points
-tgt_pcd = o3du.create_point_cloud_from_array(points)
+ref_pcd = o3du.create_point_cloud_from_array(points)
 ```
 
-Then we leave the cutout annotation selected, select the SRC suface 🖱, and execute a similar cell ▶.
+We leave the cutout annotation selected, select the MOV suface 🖱, and execute a similar cell ▶.
 
 ```python# performs cutout between selected annotation and selected surface
 json_data = client.query_annotation_as_json()
 points = np.array(json.loads(json_data))
 
 # Create o3d point cloud object from cut out points
-src_pcd = o3du.create_point_cloud_from_array(points)
+mov_pcd = o3du.create_point_cloud_from_array(points)
 ```
 
 ## (2.2) Iterative Closest Point Optimization
@@ -196,15 +198,15 @@ Finally, we compute the fine registration transformation via open 3Ds ICP implem
 
 ```python
 icp_result = o3du.refine_registration_icp(
-    src_pcd, 
-    tgt_pcd, 
+    mov_pcd, 
+    ref_pcd, 
     alignment_trafo, 
     voxel_size=0.05, 
     max_correspondence_distance=0.075
 )
 ```
 
-To apply the final transformation to our SRC surface, we again select it 🖱 and execute the transformation application code ▶
+To apply the final transformation to our MOV surface, we again select it 🖱 and execute the transformation application code ▶
 ```
 # Apply final result to selected surface
 client.apply_transformation_to_selected_surface(icp_result.transformation, verbose=True)
