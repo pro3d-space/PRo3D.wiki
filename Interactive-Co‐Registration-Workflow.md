@@ -1,5 +1,4 @@
-# Workflow Overview and Terminology
-![image](https://github.com/user-attachments/assets/17ddb66e-108f-408a-a883-9aa92c170343)
+
 
 
 # (0) Setup
@@ -58,20 +57,34 @@ To use remote control PRo3D with a jupyter notebook we need to start it with cer
 .\PRo3D.Viewer.exe --remoteApi --port 4321
 ```
 
-## Co-Registration Example
+# Co-Registration Example
 
 We will use an actual use case example to liven up this workflow manual, where we try to co-register two MastcamZ reconstructions. Our reference surface will be `ZCAM-0320-ZCAM08341-L-RAD-ALL-34-OPC-MULTI-SPHR`. Note the number `34` indicating the focal length of 34mm of the MastcamZ used for creating a wide angle 360 image and the respective surface reconstruction. From a different viewpoint the MastcamZ has taken images at a focal length of 110mm resulting in the narrow, but high detail reconstruction `ZCAM-0331-ZCAM03302-L-RAD-ALL-110-OPC-MULTI-SPHR`, which we want to align with the reference surface. Due to the different capturing parameters there is an inherent misalignment. To make the surface name more concise refer to our reference surface in images and text as `ZCAM-0320-34` and to the one to be aligned as `ZCAM-0331-110`. `0320` and `0331` refer to the respective Sols, i.e. Martian days of the m2020 Mission, the images were taken on.
 
 ![output](https://github.com/user-attachments/assets/34a4d1d7-7858-42fa-ad6a-53245029fc42)
 
-# (1) Coordinate Alignment / Coarse Registration
+# Workflow Overview and Terminology
+
+![image](https://github.com/user-attachments/assets/17ddb66e-108f-408a-a883-9aa92c170343)
 
 * **Target Surface (TGT)**: This is the reference surface, what we consider as target we want to align the source surface to. The fixed part. 
-* **Source Surface (SRC)**: The source surface is the surface we want to transform during the registration process to align with the target surface. The movable part
+* **Source Surface (SRC)**: The source surface is the surface we want to transform during the registration process to align with the target surface. The movable part.
+
+Mapped to our example `ZCAM-0320-34` is the **Target Surface** or short **TGT**, while `ZCAM-0331-110` is the **Source Surface** or short **SRC**.
+
+# (1) Coarse Registration
+
+As many optimization based algorithms, the Iterative Closest Point (ICP) we will use later needs a good initial guess to optimize on. For this guess we will use a point-to-point transformation estimation based on hand picked surface features. This method works for stable, even for different coordinate frames, e.g. transforming from rover frame to global Mars frame.
 
 ## (1.1) Pick Feature Points 
 
-In order to align the coordinate system of SRC to TGT, we need to pick feature points on either surface, that, for instance, represent the same geologic feature. Draw a polyline with **linear projection** on SRC and another on TGT. Both polylines, **must** have the **same number of points**, lie on the **same visual features**, and the points have to be **in the same order**. Minimum number is three, but we recommend to use 5 or 6.
+In order to roughly align SRC to TGT, we need to pick the same feature points on either surface. For instance, picking rock feature or stones that occur in both surfaces. To do this, we select the `Draw Annotation` interaction and the `Polyline` tool with `Linear` projection from the toolbar. 
+
+![image](https://github.com/user-attachments/assets/ba1c323e-836e-41ea-afdb-44bc6f012b46)
+
+
+
+Draw a polyline with **linear projection** on SRC and another on TGT. Both polylines, **must** have the **same number of points**, lie on the **same visual features**, and the points have to be **in the same order**. Minimum number is three, but we recommend to use 5 or 6.
 
 ❌ image of selecting SRC features ... make sure to use checkbox
 
