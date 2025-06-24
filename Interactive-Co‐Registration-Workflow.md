@@ -1,9 +1,7 @@
-
-
-
 # (0) Setup
 
 ## Conda Environment
+
 - download and install [anaconda](https://www.anaconda.com/) python environment management system supporting python 3.12
 
 add conda paths to environment variables:
@@ -45,14 +43,16 @@ conda env list
 ## `PRo3D.Viewer` and Jupyter via VS Code
 
 ### VS Code Jupyter Setup
+
 - install [vs code](https://code.visualstudio.com/)
 - install python extension
 - install jupyter extension
 - open `Coreg Notebook` folder in vscode
 
-... of course you can choose any other jupyter notebook setup, though the examples presented here are in vscode
+... of course you can choose any other jupyter notebook setup, though the examples presented here are in vscode.
 
 ### Starting `PRo3D.Viewer`
+
 To use remote control PRo3D with a jupyter notebook we need to start it with certain command line arguments activating the remoteApi and specifying the listening port
 
 ```bash
@@ -60,7 +60,9 @@ To use remote control PRo3D with a jupyter notebook we need to start it with cer
 ```
 
 ### Working Together
+
 ![image](https://github.com/user-attachments/assets/fa2ac1df-5397-4998-a8ad-058849e46b21)
+
 *We recommend a side-by-side setup like this 👆*
 
 The idea is to use `PRo3D.Viewer` as a data provider, that feeds the computational notebook `CoRegistration.ipynb` with all it needs to compute co-registration transformations. Communication happens via a REST API provided by PRo3D and computations are forwarded to python wrappers of the state-of-the-art geometry library [open3D](https://pypi.org/project/open3d/). For everything to work correctly interaction in PRo3D 🖱 and execution of computation cells ▶ have to happen in logically correct order.
@@ -95,53 +97,64 @@ As many optimization based algorithms, the Iterative Closest Point (ICP) we will
 In order to roughly align SRC to TGT, we need to pick the same feature points on either surface. For instance, picking rock feature or stones that occur in both surfaces. 
 
 ![Untitled](https://github.com/user-attachments/assets/e2cbcb23-e0d7-487a-b3b3-4786fb079828)
+
 *example of matching rock features on both surfaces*
 
 To do this, we select the `Draw Annotation` interaction and the `Polyline` tool with `Linear` projection from the toolbar. 
+
 ![image](https://github.com/user-attachments/assets/ba1c323e-836e-41ea-afdb-44bc6f012b46)
 
-First, we draw a polyline onto the TGT surface by holding down `Ctrl` and picking the rock features. To be sure to hit the right surface we make the SRC surface invisible and deactivate the picking.
+First, we draw a polyline onto the TGT surface by holding down `Ctrl` and picking the rock features 🖱. To be sure to hit the right surface we make the SRC surface invisible and deactivate the picking.
+
 ![image](https://github.com/user-attachments/assets/c38340d6-739d-446c-832f-3bb6ba5428ec)
 
 ![ezgif com-optimize](https://github.com/user-attachments/assets/dee9376a-e4b4-4505-af40-814caace2f60)
 
-Then we do the same for the SRC surface.
+Then we do the same for the SRC surface 🖱. It is **essential** that **both** polylines have the **same number of points**, lie on the **same visual features**, and the points have to be **in the same order**. Minimum number is three, but we recommend to use 5 or 6.
 
-It is **essential** that **both** polylines have the **same number of points**, lie on the **same visual features**, and the points have to be **in the same order**. Minimum number is three, but we recommend to use 5 or 6.
+To use our polylines for computation, we first select the SRC annotation 🖱 ...
 
-❌ image of selecting SRC features ... make sure to use checkbox
+![image](https://github.com/user-attachments/assets/cd62d975-09b4-48d3-86d5-0c7ce2d5246e)
 
+... and then execute this cell ▶
 ```python
 # Retrieve selected annotation points as SRC
 src_points = client.get_selected_annotation_points(verbose=True)
 ```
 
-❌ image of selecting TGT features .., make sure to use checkbox
+Second, we select the TGT annotation 🖱 ...
 
+![image](https://github.com/user-attachments/assets/26a1fcb4-ee41-43f6-9a47-cb30f236c9cb)
+
+... and execute a similar cell ▶
 ```python
 # Retrieve selected annotation points as TGT
 tgt_points = client.get_selected_annotation_points(verbose=True)
 ```
 
+We have successfully extracted the polyline points from PRo3D into the computational notebook.
+
 ## (1.2) Rigid Body Transformation
 
-For coarse alignment we now compute a rigid body transform that maps one set of points to the other using open 3d. 
+For coarse alignment we now compute a rigid body transform that maps one set of points to the other using open 3d ▶ 
 
 ```python
 # Compute the rigid transformation matrix using Open3D
 alignment_trafo = o3du.compute_rigid_transformation_from_correspondences(tgt_points, src_points)
 ```
 
-To apply the computed transformation matrix to our SRC surface we first select it and then execute the following cell.
+To apply the computed transformation matrix to our SRC surface we first select it 🖱 ... 
 
-❌ image of selected surface
+![image](https://github.com/user-attachments/assets/041caf24-04eb-4684-8d6a-f6b9483b3e58)
 
+... and execute the following cell ▶
 ```python
 # Apply alignment transformation to selected surface
 client.apply_transformation_to_selected_surface(alignment_trafo, verbose=True)
 ```
 
-❌ image of coarsly transformed surface
+![output](https://github.com/user-attachments/assets/878ca069-ad1e-4404-aaa8-3cfab68f9287)
+*SRC Surface `ZCAM-0331-110` before and after coarse registration*
 
 # (2) Fine Registration
 
