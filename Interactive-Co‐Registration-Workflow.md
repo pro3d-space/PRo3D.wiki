@@ -76,18 +76,22 @@ Mapped to our example `ZCAM-0320-34` is the **Target Surface** or short **TGT**,
 
 As many optimization based algorithms, the Iterative Closest Point (ICP) we will use later needs a good initial guess to optimize on. For this guess we will use a point-to-point transformation estimation based on hand picked surface features. This method works for stable, even for different coordinate frames, e.g. transforming from rover frame to global Mars frame.
 
-![Untitled](https://github.com/user-attachments/assets/e2cbcb23-e0d7-487a-b3b3-4786fb079828)
-*example of matching features on both surfaces*
-
 ## (1.1) Pick Feature Points 
 
-In order to roughly align SRC to TGT, we need to pick the same feature points on either surface. For instance, picking rock feature or stones that occur in both surfaces. To do this, we select the `Draw Annotation` interaction and the `Polyline` tool with `Linear` projection from the toolbar. 
+In order to roughly align SRC to TGT, we need to pick the same feature points on either surface. For instance, picking rock feature or stones that occur in both surfaces. 
 
+![Untitled](https://github.com/user-attachments/assets/e2cbcb23-e0d7-487a-b3b3-4786fb079828)
+*example of matching rock features on both surfaces*
+
+To do this, we select the `Draw Annotation` interaction and the `Polyline` tool with `Linear` projection from the toolbar. 
 ![image](https://github.com/user-attachments/assets/ba1c323e-836e-41ea-afdb-44bc6f012b46)
 
+First, we draw a polyline onto the TGT surface by holding down `Ctrl` and picking the rock features. To be sure to hit the right surface we make the SRC surface invisible and deactivate the picking.
+![image](https://github.com/user-attachments/assets/c38340d6-739d-446c-832f-3bb6ba5428ec)
 
 
-Draw a polyline with **linear projection** on SRC and another on TGT. Both polylines, **must** have the **same number of points**, lie on the **same visual features**, and the points have to be **in the same order**. Minimum number is three, but we recommend to use 5 or 6.
+
+Both polylines, **must** have the **same number of points**, lie on the **same visual features**, and the points have to be **in the same order**. Minimum number is three, but we recommend to use 5 or 6.
 
 ❌ image of selecting SRC features ... make sure to use checkbox
 
