@@ -65,6 +65,12 @@ To use remote control PRo3D with a jupyter notebook we need to start it with cer
 
 The idea is to use `PRo3D.Viewer` as a data provider, that feeds the computational notebook `CoRegistration.ipynb` with all it needs to compute co-registration transformations. Communication happens via a REST API provided by PRo3D and computations are forwarded to python wrappers of the state-of-the-art geometry library [open3D](https://pypi.org/project/open3d/). For everything to work correctly interaction in PRo3D 🖱 and execution of computation cells ▶ have to happen in logically correct order.
 
+After executing the import cell ▶ we create the `PRo3DClient` to communicate on the previously defined port by executing the following cell ▶:
+```python
+# create api client Pro3D instance
+client = Pro3DClient(port=4321)
+```
+
 # Co-Registration Example
 
 We will use an actual use case example to liven up this workflow manual, where we try to co-register two MastcamZ reconstructions. Our reference surface will be `ZCAM-0320-ZCAM08341-L-RAD-ALL-34-OPC-MULTI-SPHR`. Note the number `34` indicating the focal length of 34mm of the MastcamZ used for creating a wide angle 360 image and the respective surface reconstruction. From a different viewpoint the MastcamZ has taken images at a focal length of 110mm resulting in the narrow, but high detail reconstruction `ZCAM-0331-ZCAM03302-L-RAD-ALL-110-OPC-MULTI-SPHR`, which we want to align with the reference surface. Due to the different capturing parameters there is an inherent misalignment. To make the surface name more concise refer to our reference surface in images and text as `ZCAM-0320-34` and to the one to be aligned as `ZCAM-0331-110`. `0320` and `0331` refer to the respective Sols, i.e. Martian days of the m2020 Mission, the images were taken on.
