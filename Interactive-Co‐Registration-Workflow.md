@@ -89,6 +89,7 @@ To do this, we select the `Draw Annotation` interaction and the `Polyline` tool 
 First, we draw a polyline onto the TGT surface by holding down `Ctrl` and picking the rock features. To be sure to hit the right surface we make the SRC surface invisible and deactivate the picking.
 ![image](https://github.com/user-attachments/assets/c38340d6-739d-446c-832f-3bb6ba5428ec)
 
+![ezgif com-optimize](https://github.com/user-attachments/assets/dee9376a-e4b4-4505-af40-814caace2f60)
 
 
 Both polylines, **must** have the **same number of points**, lie on the **same visual features**, and the points have to be **in the same order**. Minimum number is three, but we recommend to use 5 or 6.
