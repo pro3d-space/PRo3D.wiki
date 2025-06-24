@@ -51,6 +51,8 @@ conda env list
 
 ... of course you can choose any other jupyter notebook setup, though the examples presented here are in vscode.
 
+If execute the import cell ▶ runs without any errors, jupyter setup was successful.
+
 ### Starting `PRo3D.Viewer`
 
 To use remote control PRo3D with a jupyter notebook we need to start it with certain command line arguments activating the remoteApi and specifying the listening port
@@ -67,7 +69,7 @@ To use remote control PRo3D with a jupyter notebook we need to start it with cer
 
 The idea is to use `PRo3D.Viewer` as a data provider, that feeds the computational notebook `CoRegistration.ipynb` with all it needs to compute co-registration transformations. Communication happens via a REST API provided by PRo3D and computations are forwarded to python wrappers of the state-of-the-art geometry library [open3D](https://pypi.org/project/open3d/). For everything to work correctly interaction in PRo3D 🖱 and execution of computation cells ▶ have to happen in logically correct order.
 
-After executing the import cell ▶ we create the `PRo3DClient` to communicate on the previously defined port by executing the following cell ▶:
+We create the `PRo3DClient` to communicate on the previously defined port by executing the following cell ▶:
 ```python
 # create api client Pro3D instance
 client = Pro3DClient(port=4321)
