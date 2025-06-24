@@ -185,7 +185,8 @@ ref_pcd = o3du.create_point_cloud_from_array(points)
 
 We leave the cutout annotation selected, select the MOV suface 🖱, and execute a similar cell ▶.
 
-```python# performs cutout between selected annotation and selected surface
+```python
+# performs cutout between selected annotation and selected surface
 json_data = client.query_annotation_as_json()
 points = np.array(json.loads(json_data))
 
@@ -208,7 +209,7 @@ icp_result = o3du.refine_registration_icp(
 ```
 
 To apply the final transformation to our MOV surface, we again select it 🖱 and execute the transformation application code ▶
-```
+```python
 # Apply final result to selected surface
 client.apply_transformation_to_selected_surface(icp_result.transformation, verbose=True)
 ```
