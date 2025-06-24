@@ -82,6 +82,7 @@ We will use an actual use case example to liven up this workflow manual, where w
 # Workflow Overview and Terminology
 
 ![image](https://github.com/user-attachments/assets/17ddb66e-108f-408a-a883-9aa92c170343)
+❌adapt workflow image to simplified terminology
 
 In co-registration workflows and algorithms typically the static surface is called the target and the transformed surface is called the source. We find this most confusing, so we will use the terms `reference surface` or short `REF` and `moving surface` or short `MOV` for the static and the transformed surface, respectively.
 
