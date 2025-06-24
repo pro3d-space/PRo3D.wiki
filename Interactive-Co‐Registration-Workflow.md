@@ -62,9 +62,7 @@ To use remote control PRo3D with a jupyter notebook we need to start it with cer
 
 We will use an actual use case example to liven up this workflow manual, where we try to co-register two MastcamZ reconstructions. Our reference surface will be `ZCAM-0320-ZCAM08341-L-RAD-ALL-34-OPC-MULTI-SPHR`. Note the number `34` indicating the focal length of 34mm of the MastcamZ used for creating a wide angle 360 image and the respective surface reconstruction. From a different viewpoint the MastcamZ has taken images at a focal length of 110mm resulting in the narrow, but high detail reconstruction `ZCAM-0331-ZCAM03302-L-RAD-ALL-110-OPC-MULTI-SPHR`, which we want to align with the reference surface. Due to the different capturing parameters there is an inherent misalignment. To make the surface name more concise refer to our reference surface in images and text as `ZCAM-0320-34` and to the one to be aligned as `ZCAM-0331-110`. `0320` and `0331` refer to the respective Sols, i.e. Martian days of the m2020 Mission, the images were taken on.
 
-![image](https://github.com/user-attachments/assets/e8947f6b-74a6-4058-87d1-0c9284da51e7)
-
-![image](https://github.com/user-attachments/assets/bfe4c223-10e3-4042-a5d9-e82557638298)
+![output](https://github.com/user-attachments/assets/34a4d1d7-7858-42fa-ad6a-53245029fc42)
 
 # (1) Coordinate Alignment / Coarse Registration
 
