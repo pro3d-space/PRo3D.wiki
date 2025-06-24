@@ -147,7 +147,7 @@ To apply the computed transformation matrix to our SRC surface we first select i
 
 ![image](https://github.com/user-attachments/assets/041caf24-04eb-4684-8d6a-f6b9483b3e58)
 
-... and execute the following cell ▶
+... and then execute the following cell ▶
 ```python
 # Apply alignment transformation to selected surface
 client.apply_transformation_to_selected_surface(alignment_trafo, verbose=True)
@@ -158,39 +158,41 @@ client.apply_transformation_to_selected_surface(alignment_trafo, verbose=True)
 
 # (2) Fine Registration
 
-After having transformed our SRC surface to roughly match the position and orientation of the TGT surface we want to apply a fine registration, that tries to minimize the actual distance between the surfaces. The Iterative Closest Point (ICP) algorithm is a standard technique for achieving this, but before we can use it we need to limit our surfaces to regions of interest in order to improve convergence times. 
+After having transformed our SRC surface to roughly match the position and orientation of the TGT surface we want to apply a fine registration, that tries to minimize the actual distance between the surfaces. The Iterative Closest Point (ICP) algorithm is a standard technique for achieving this, but before we can use it we need to limit our surfaces to regions of interest in order to improve convergence time. 
 
 ## (2.1) Creating Surface Cutouts
 
-First, we draw the cut out annotation on the TGT surface in a way that it contains the relevant parts of the SRC surface.
+First, we draw the cut out annotation on the TGT surface 🖱 in a way that it contains the relevant parts of the SRC surface. For this we can pick the `Polygon` mode of the `DrawAnnotation` interaction.
 
-❌ image of cutout annotation
+![image](https://github.com/user-attachments/assets/f4c7a17d-1baf-4303-9141-5be2d23f8cf4)
 
-❌ image of selected TGT surface
+![image](https://github.com/user-attachments/assets/7b42e5f2-87ec-47b2-a020-4ec33c6016ef)
 
-To actually perform the cutout on the TGT surface we select it 🖱 and then execute the following cell ▶.
+
+To perform the cutout on the TGT surface we select the cutout annotation and the TGT surface 🖱 and then execute the following cell ▶.
 
 ```python
+# performs cutout between selected annotation and selected surface
 json_data = client.query_annotation_as_json()
 points = np.array(json.loads(json_data))
 
-# Create the TGT point cloud object and assign the points
+# Create o3d point cloud object from cut out points
 tgt_pcd = o3du.create_point_cloud_from_array(points)
 ```
 
-Then we select the SRC suface 🖱 and execute a similar cell ▶.
+Then we leave the cutout annotation selected, select the SRC suface 🖱, and execute a similar cell ▶.
 
-```python
+```python# performs cutout between selected annotation and selected surface
 json_data = client.query_annotation_as_json()
 points = np.array(json.loads(json_data))
 
-# Create the SRC point cloud object and assign the points
+# Create o3d point cloud object from cut out points
 src_pcd = o3du.create_point_cloud_from_array(points)
 ```
 
 ## (2.2) Iterative Closest Point Optimization
 
-Finally, we compute the fine registration transformation via open 3Ds ICP implementation ▶. We provide a `voxel_size` for pointcloud downsampling and the `max_correspondence_distance` telling the ICP up to which distance it should take points into account for matching. 
+Finally, we compute the fine registration transformation via open 3Ds ICP implementation ▶. We provide a `voxel_size` paraemter for pointcloud downsampling and the `max_correspondence_distance` telling the ICP up to which distance it should take points into account for matching. 
 
 ```python
 icp_result = o3du.refine_registration_icp(
@@ -200,6 +202,12 @@ icp_result = o3du.refine_registration_icp(
     voxel_size=0.05, 
     max_correspondence_distance=0.075
 )
+```
+
+To apply the final transformation to our SRC surface, we again select it 🖱 and execute the transformation application code ▶
+```
+# Apply final result to selected surface
+client.apply_transformation_to_selected_surface(icp_result.transformation, verbose=True)
 ```
 
 # (3) Validation
