@@ -42,7 +42,9 @@ conda activate coreg
 conda env list
 ```
 
-## VS Code Jupyter Setup
+## `PRo3D.Viewer` and Jupyter via VS Code
+
+### VS Code Jupyter Setup
 - install [vs code](https://code.visualstudio.com/)
 - install python extension
 - install jupyter extension
@@ -50,12 +52,18 @@ conda env list
 
 ... of course you can choose any other jupyter notebook setup, though the examples presented here are in vscode
 
-## Starting `PRo3D.Viewer`
+### Starting `PRo3D.Viewer`
 To use remote control PRo3D with a jupyter notebook we need to start it with certain command line arguments activating the remoteApi and specifying the listening port
 
 ```bash
 .\PRo3D.Viewer.exe --remoteApi --port 4321
 ```
+
+### Working Together
+![image](https://github.com/user-attachments/assets/fa2ac1df-5397-4998-a8ad-058849e46b21)
+*We recommend a side-by-side setup like this 👆*
+
+The idea is to use `PRo3D.Viewer` as a data provider, that feeds the computational notebook `CoRegistration.ipynb` with all it needs to compute co-registration transformations. Communication happens via a REST API provided by PRo3D and computations are forwarded to python wrappers of the state-of-the-art geometry library [open3D](https://pypi.org/project/open3d/). For everything to work correctly interaction in PRo3D 🖱 and execution of computation cells ▶ have to happen in logically correct order.
 
 # Co-Registration Example
 
@@ -91,8 +99,9 @@ First, we draw a polyline onto the TGT surface by holding down `Ctrl` and pickin
 
 ![ezgif com-optimize](https://github.com/user-attachments/assets/dee9376a-e4b4-4505-af40-814caace2f60)
 
+Then we do the same for the SRC surface.
 
-Both polylines, **must** have the **same number of points**, lie on the **same visual features**, and the points have to be **in the same order**. Minimum number is three, but we recommend to use 5 or 6.
+It is **essential** that **both** polylines have the **same number of points**, lie on the **same visual features**, and the points have to be **in the same order**. Minimum number is three, but we recommend to use 5 or 6.
 
 ❌ image of selecting SRC features ... make sure to use checkbox
 
