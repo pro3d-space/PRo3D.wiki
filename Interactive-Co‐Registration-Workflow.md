@@ -76,6 +76,9 @@ Mapped to our example `ZCAM-0320-34` is the **Target Surface** or short **TGT**,
 
 As many optimization based algorithms, the Iterative Closest Point (ICP) we will use later needs a good initial guess to optimize on. For this guess we will use a point-to-point transformation estimation based on hand picked surface features. This method works for stable, even for different coordinate frames, e.g. transforming from rover frame to global Mars frame.
 
+![Untitled](https://github.com/user-attachments/assets/e2cbcb23-e0d7-487a-b3b3-4786fb079828)
+*example of matching features on both surfaces*
+
 ## (1.1) Pick Feature Points 
 
 In order to roughly align SRC to TGT, we need to pick the same feature points on either surface. For instance, picking rock feature or stones that occur in both surfaces. To do this, we select the `Draw Annotation` interaction and the `Polyline` tool with `Linear` projection from the toolbar. 
