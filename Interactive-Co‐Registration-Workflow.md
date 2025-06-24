@@ -2,7 +2,7 @@
 ![image](https://github.com/user-attachments/assets/17ddb66e-108f-408a-a883-9aa92c170343)
 
 
-# (1) Setup
+# (0) Setup
 
 ## Conda Environment
 - download and install [anaconda](https://www.anaconda.com/) python environment management system supporting python 3.12
@@ -58,12 +58,20 @@ To use remote control PRo3D with a jupyter notebook we need to start it with cer
 .\PRo3D.Viewer.exe --remoteApi --port 4321
 ```
 
-# (2) Coordinate Alignment / Coarse Registration
+## Co-Registration Example
+
+We will use an actual use case example to liven up this workflow manual, where we try to co-register two MastcamZ reconstructions. Our reference surface will be `ZCAM-0320-ZCAM08341-L-RAD-ALL-34-OPC-MULTI-SPHR`. Note the number `34` indicating the focal length of 34mm of the MastcamZ used for creating a wide angle 360 image and the respective surface reconstruction. From a different viewpoint the MastcamZ has taken images at a focal length of 110mm resulting in the narrow, but high detail reconstruction `ZCAM-0331-ZCAM03302-L-RAD-ALL-110-OPC-MULTI-SPHR`, which we want to align with the reference surface. Due to the different capturing parameters there is an inherent misalignment. To make the surface name more concise refer to our reference surface in images and text as `ZCAM-0320-34` and to the one to be aligned as `ZCAM-0331-110`. `0320` and `0331` refer to the respective Sols, i.e. Martian days of the m2020 Mission, the images were taken on.
+
+![image](https://github.com/user-attachments/assets/e8947f6b-74a6-4058-87d1-0c9284da51e7)
+
+![image](https://github.com/user-attachments/assets/bfe4c223-10e3-4042-a5d9-e82557638298)
+
+# (1) Coordinate Alignment / Coarse Registration
 
 * **Target Surface (TGT)**: This is the reference surface, what we consider as target we want to align the source surface to. The fixed part. 
 * **Source Surface (SRC)**: The source surface is the surface we want to transform during the registration process to align with the target surface. The movable part
 
-## (2.1) Pick Feature Points 
+## (1.1) Pick Feature Points 
 
 In order to align the coordinate system of SRC to TGT, we need to pick feature points on either surface, that, for instance, represent the same geologic feature. Draw a polyline with **linear projection** on SRC and another on TGT. Both polylines, **must** have the **same number of points**, lie on the **same visual features**, and the points have to be **in the same order**. Minimum number is three, but we recommend to use 5 or 6.
 
@@ -81,7 +89,7 @@ src_points = client.get_selected_annotation_points(verbose=True)
 tgt_points = client.get_selected_annotation_points(verbose=True)
 ```
 
-## (2.2) Rigid Body Transformation
+## (1.2) Rigid Body Transformation
 
 For coarse alignment we now compute a rigid body transform that maps one set of points to the other using open 3d. 
 
@@ -101,11 +109,11 @@ client.apply_transformation_to_selected_surface(alignment_trafo, verbose=True)
 
 ❌ image of coarsly transformed surface
 
-# (3) Fine Registration
+# (2) Fine Registration
 
 After having transformed our SRC surface to roughly match the position and orientation of the TGT surface we want to apply a fine registration, that tries to minimize the actual distance between the surfaces. The Iterative Closest Point (ICP) algorithm is a standard technique for achieving this, but before we can use it we need to limit our surfaces to regions of interest in order to improve convergence times. 
 
-## (3.1) Creating Surface Cutouts
+## (2.1) Creating Surface Cutouts
 
 First, we draw the cut out annotation on the TGT surface in a way that it contains the relevant parts of the SRC surface.
 
@@ -133,7 +141,7 @@ points = np.array(json.loads(json_data))
 src_pcd = o3du.create_point_cloud_from_array(points)
 ```
 
-## (3.2) Iterative Closest Point Optimization
+## (2.2) Iterative Closest Point Optimization
 
 Finally, we compute the fine registration transformation via open 3Ds ICP implementation ▶. We provide a `voxel_size` for pointcloud downsampling and the `max_correspondence_distance` telling the ICP up to which distance it should take points into account for matching. 
 
@@ -147,5 +155,5 @@ icp_result = o3du.refine_registration_icp(
 )
 ```
 
-# (4) Validation
+# (3) Validation
 *work in progress*
