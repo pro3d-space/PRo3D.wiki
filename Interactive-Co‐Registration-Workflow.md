@@ -9,8 +9,8 @@ add conda paths to environment variables:
   * C:\ProgramData\anaconda3\Scripts
   * C:\ProgramData\anaconda3
 * in case of user installation
-  * C:\users\[user_name]\anaconda3\Scripts
-  * C:\users\[user_name]\anaconda3
+  * C:\users\[user_name]\AppData\Local\anaconda3\Scripts
+  * C:\users\[user_name]\AppData\Local\anaconda3
 
 when correctly installed you should be able to use `conda` in your command line.
 
